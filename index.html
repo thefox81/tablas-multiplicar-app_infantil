@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tablas de Multiplicar Infantil</title>
+  <style>
+    :root {
+      --rosa: #ff5fa2;
+      --azul: #4ac7ff;
+      --amarillo: #ffd84d;
+      --verde: #70e000;
+      --morado: #9b5de5;
+      --fondo: #f9fbff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Comic Sans MS", "Baloo 2", "Trebuchet MS", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #fffbe6 0%, #e6f7ff 45%, #f3e8ff 100%);
+      color: #2d2a4a;
+      padding: 20px;
+    }
+
+    .app {
+      width: min(95vw, 560px);
+      background: var(--fondo);
+      border: 5px dashed var(--morado);
+      border-radius: 24px;
+      box-shadow: 0 14px 30px rgba(86, 76, 168, 0.2);
+      padding: 24px;
+      animation: aparecer 0.5s ease-out;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--rosa);
+      margin-bottom: 6px;
+      text-shadow: 1px 1px 0 #fff;
+    }
+
+    .sub {
+      text-align: center;
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-weight: 700;
+      color: #30336b;
+      align-self: center;
+    }
+
+    input {
+      width: 110px;
+      padding: 10px;
+      border: 3px solid var(--azul);
+      border-radius: 12px;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: #fff;
+    }
+
+    input:focus {
+      transform: scale(1.04);
+      box-shadow: 0 0 0 4px rgba(74, 199, 255, 0.25);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      background: linear-gradient(120deg, var(--verde), var(--amarillo));
+      color: #173202;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .tabla {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tabla li {
+      background: linear-gradient(90deg, #ffffff, #f3fcff);
+      border-left: 8px solid var(--azul);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 1.15rem;
+      animation: subir 0.35s ease both;
+    }
+
+    .tabla li:nth-child(odd) {
+      border-left-color: var(--rosa);
+    }
+
+    .hint {
+      text-align: center;
+      color: #5f6278;
+      margin-top: 10px;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes subir {
+      from {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @media (max-width: 460px) {
+      .controls {
+        flex-direction: column;
+        align-items: center;
+      }
+      input,
+      button {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>🌈 Tablas de Multiplicar ✨</h1>
+    <p class="sub">¡Aprendamos jugando! 🧠🎉</p>
+
+    <section class="controls">
+      <label for="numero">Elige un número:</label>
+      <input id="numero" type="number" min="0" max="100" value="2" aria-label="Número para calcular la tabla" />
+      <button id="calcular">Calcular 🚀</button>
+    </section>
+
+    <ul id="resultado" class="tabla" aria-live="polite"></ul>
+    <p class="hint">Tip: también puedes presionar Enter. ✅</p>
+  </main>
+
+  <script>
+    const inputNumero = document.getElementById('numero');
+    const botonCalcular = document.getElementById('calcular');
+    const resultado = document.getElementById('resultado');
+
+    function mostrarTabla() {
+      const numero = Number(inputNumero.value);
+
+      if (Number.isNaN(numero)) {
+        resultado.innerHTML = '<li>⚠️ Escribe un número válido.</li>';
+        return;
+      }
+
+      resultado.innerHTML = '';
+
+      for (let i = 1; i <= 10; i += 1) {
+        const item = document.createElement('li');
+        item.style.animationDelay = `${i * 0.03}s`;
+        item.textContent = `🟣 ${numero} × ${i} = ${numero * i}`;
+        resultado.appendChild(item);
+      }
+    }
+
+    botonCalcular.addEventListener('click', mostrarTabla);
+    inputNumero.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        mostrarTabla();
+      }
+    });
+
+    mostrarTabla();
+  </script>
+</body>
+</html>
